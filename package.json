@@ -1,0 +1,17 @@
+{
+  "name": "meet-music-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot que entra numa chamada do Google Meet e toca músicas do YouTube",
+  "scripts": {
+    "start": "node bot.js",
+    "login": "node bot.js --login",
+    "parar": "node bot.js --parar",
+    "test:reconexao": "node teste-reconexao.js",
+    "test:audio": "node teste-audio.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

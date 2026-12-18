@@ -1,0 +1,7 @@
+node_modules/
+# músicas e vídeos baixados
+cache/
+# perfil do Chrome do bot (tem login e cookies)
+perfil-chrome/
+# fila salva da chamada atual
+estado.json

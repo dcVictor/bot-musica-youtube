@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meet falso (teste)</title>
+<style>
+  body { font-family: sans-serif; background: #202124; color: #eee; }
+  #chat { display: none; } #call { display: none; }
+  video { width: 320px; background: #000; }
+</style>
+</head>
+<body>
+<!-- imita só o necessário do Google Meet para testar o bot offline -->
+<div id="prejoin">
+  <input type="text" aria-label="Seu nome">
+  <button aria-label="Ativar câmera">cam</button>
+  <button id="join">Pedir para participar</button>
+</div>
+<div id="call">
+  <button aria-label="Sair da chamada">sair</button>
+  <button aria-label="Chat com todos" id="chatbtn">chat</button>
+  <video id="self" muted autoplay></video>
+</div>
+<div id="chat">
+  <div id="msgs"></div>
+  <textarea aria-label="Enviar uma mensagem"></textarea>
+</div>
+<script>
+  let n = 0;
+  const msgs = document.getElementById('msgs');
+  function add(author, text) {
+    const d = document.createElement('div');
+    d.setAttribute('data-message-id', 'm' + (++n));
+    d.innerText = text;
+    msgs.appendChild(d);
+    window.__fakeLog.push({ author, text });
+  }
+  window.__fakeLog = [];
+  window.__fakeSend = (text) => add('pessoa', text);
+  document.getElementById('join').onclick = async () => {
+    // como o Meet: pede microfone e câmera ao entrar
+    window.__selfStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+    document.getElementById('self').srcObject = window.__selfStream;
+    setTimeout(() => {
+      document.getElementById('prejoin').style.display = 'none';
+      document.getElementById('call').style.display = 'block';
+    }, 500);
+  };
+  document.getElementById('chatbtn').onclick = () => (document.getElementById('chat').style.display = 'block');
+  document.querySelector('textarea').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      add('bot', e.target.value);
+      e.target.value = '';
+    }
+  });
+</script>
+</body>
+</html>
